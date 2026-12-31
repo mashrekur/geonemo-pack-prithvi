@@ -1,5 +1,9 @@
 # geonemo-pack-prithvi
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25827187.svg)](https://doi.org/10.5281/zenodo.25827187)
+[![CI](https://github.com/mashrekur/geonemo-pack-prithvi/actions/workflows/ci.yml/badge.svg)](https://github.com/mashrekur/geonemo-pack-prithvi/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
 An open-source, standalone **NVIDIA GeoNeMo** model pack wrapping **Prithvi-EO-2.0 (300M-TL)** with active **Date + Lat/Lon** conditioning powered by **[ClarkCGA/GELOS](https://github.com/ClarkCGA/gelos)**.
 
 Instead of maintaining a heavy fork of `NVIDIA/GeoNeMo`, this repository provides a clean, drop-in `geonemo.packs.prithvi` package that installs alongside any GeoNeMo deployment — or runs standalone on a local GPU, cloud VM, or HPC cluster with zero Docker required.
@@ -129,7 +133,21 @@ This package stands directly on top of three open-source projects — please cre
 
 ## Citation
 
-If you use `geonemo-pack-prithvi` in research or software, please cite this repository (see [`CITATION.cff`](CITATION.cff)) as well as **ClarkCGA/GELOS**, **Prithvi-EO-2.0**, and **NVIDIA GeoNeMo**.
+If you use `geonemo-pack-prithvi` in research or software, please cite this repository via Zenodo (see [`CITATION.cff`](CITATION.cff)) as well as **ClarkCGA/GELOS**, **Prithvi-EO-2.0**, and **NVIDIA GeoNeMo**:
+
+- **Zenodo Concept DOI (all versions):** [10.5281/zenodo.25827187](https://doi.org/10.5281/zenodo.25827187)
+- **Zenodo `v0.1.0` DOI:** [10.5281/zenodo.25827188](https://doi.org/10.5281/zenodo.25827188)
+
+```bibtex
+@software{rahman2026geonemo_pack_prithvi,
+  author  = {Rahman, Mashrekur},
+  title   = {geonemo-pack-prithvi: NVIDIA GeoNeMo Model Pack for Prithvi-EO-2.0 via GELOS},
+  year    = {2026},
+  version = {0.1.0},
+  doi     = {10.5281/zenodo.25827187},
+  url     = {https://doi.org/10.5281/zenodo.25827187}
+}
+```
 
 ## License
 

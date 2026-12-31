@@ -4,6 +4,7 @@ message: "If you use this software, please cite it using the metadata below and 
 type: software
 version: "0.1.0"
 date-released: "2026-12-31"
+doi: "10.5281/zenodo.25827187"
 license: Apache-2.0
 repository-code: "https://github.com/mashrekur/geonemo-pack-prithvi"
 url: "https://github.com/mashrekur/geonemo-pack-prithvi"
