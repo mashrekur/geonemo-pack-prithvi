@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Crisp white background -->
+  <rect x="0" y="0" width="1600" height="900" fill="#FFFFFF"/>
+
+  <!-- Clean Header (no decorative top-right pills) -->
+  <text x="64" y="84" font-family="Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="700" fill="#0F2537">geonemo-pack-prithvi: Architecture</text>
+  <text x="64" y="120" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="400" fill="#475569">How NASA/IBM Prithvi-EO-2.0 (via ClarkCGA/GELOS) plugs into NVIDIA GeoNeMo</text>
+  <line x1="64" y1="142" x2="1536" y2="142" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- ==================== STAGE 1: DATA INPUTS ==================== -->
+  <rect x="70" y="182" width="310" height="530" rx="14" fill="#E2E8F0"/>
+  <rect x="64" y="176" width="310" height="530" rx="14" fill="#F8FAFC" stroke="#2563EB" stroke-width="2.5"/>
+  <rect x="64" y="176" width="310" height="60" rx="14" fill="#2563EB"/>
+  <rect x="64" y="218" width="310" height="18" fill="#2563EB"/>
+  <text x="219" y="214" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">1. Satellite Inputs</text>
+
+  <!-- Subcard 1A -->
+  <rect x="86" y="260" width="266" height="118" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="104" y="290" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#1E3A8A">Live NASA HLS Stream</text>
+  <text x="104" y="317" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">Planetary Computer COGs</text>
+  <text x="104" y="340" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">No login, Fmask cloud filter</text>
+  <text x="104" y="363" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">Zero raw scenes saved</text>
+
+  <!-- Subcard 1B -->
+  <rect x="86" y="396" width="266" height="94" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="104" y="426" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#1E3A8A">Your Local HLS Files</text>
+  <text x="104" y="453" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">Pre-downloaded .tif / .npz</text>
+  <text x="104" y="476" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">(e.g., Earthdata, GEE, HPC)</text>
+
+  <!-- Output pill box in Stage 1 -->
+  <rect x="86" y="514" width="266" height="168" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="104" y="544" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#1D4ED8">Built-in Prep Pipeline</text>
+  <text x="104" y="574" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Crops to 224 × 224 (30 m)</text>
+  <text x="104" y="600" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Orders 6 HLS bands</text>
+  <text x="104" y="626" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Clips reflectance + Fmask</text>
+  <text x="104" y="652" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Attaches [Date] + [Lat, Lon]</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="374" y1="440" x2="424" y2="440" stroke="#1E3A5F" stroke-width="3.5" marker-end="url(#arrow-navy)"/>
+
+  <!-- ==================== STAGE 2: PRITHVI PACK (OUR WRAPPER) ==================== -->
+  <rect x="438" y="182" width="420" height="530" rx="14" fill="#CCFBF1"/>
+  <rect x="432" y="176" width="420" height="530" rx="14" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <rect x="432" y="176" width="420" height="60" rx="14" fill="#0F766E"/>
+  <rect x="432" y="218" width="420" height="18" fill="#0F766E"/>
+  <text x="642" y="214" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">2. geonemo-pack-prithvi (Wrapper)</text>
+
+  <!-- Subcard 2A: Frozen Encoder -->
+  <rect x="454" y="258" width="376" height="162" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="472" y="288" font-family="Helvetica Neue, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#115E59">Frozen Prithvi-EO-2.0 (300M-TL)</text>
+  <text x="472" y="316" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Powered by ClarkCGA/GELOS backbone</text>
+  <text x="472" y="341" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Date &amp; Lat/Lon embeddings active</text>
+  <text x="472" y="366" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Frozen weights (inference only)</text>
+  <text x="472" y="391" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Exact pretraining band normalization</text>
+
+  <!-- Subcard 2B: Pooling & Contract -->
+  <rect x="454" y="436" width="376" height="114" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="472" y="466" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#115E59">Configurable Layers &amp; Pooling</text>
+  <text x="472" y="494" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Any ViT layer(s) 0–23 (mean or concat)</text>
+  <text x="472" y="519" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Full chip (6.7 km) or center (~1 km) → 1024-d</text>
+
+  <!-- Subcard 2C: Dual Runtime Adapters -->
+  <rect x="454" y="566" width="180" height="116" rx="10" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/>
+  <text x="544" y="596" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#134E4A">Local Adapter</text>
+  <text x="544" y="622" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14.5" fill="#1E293B">Direct GPU / CPU</text>
+  <text x="544" y="644" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14.5" fill="#1E293B">No Docker needed</text>
+  <text x="544" y="666" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#0F766E">(Your HPC / Laptop)</text>
+
+  <rect x="650" y="566" width="180" height="116" rx="10" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/>
+  <text x="740" y="596" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#134E4A">Triton Adapter</text>
+  <text x="740" y="622" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14.5" fill="#1E293B">Self-hosted Triton</text>
+  <text x="740" y="644" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14.5" fill="#1E293B">Multi-agent GPU</text>
+  <text x="740" y="666" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#0F766E">(Your Own Server)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="852" y1="440" x2="902" y2="440" stroke="#0F766E" stroke-width="3.5" marker-end="url(#arrow-teal)"/>
+  <text x="877" y="424" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F766E">1024-d</text>
+
+  <!-- ==================== STAGE 3: GEONEMO KNOWLEDGE & INDEX ==================== -->
+  <rect x="916" y="182" width="300" height="530" rx="14" fill="#E2E8F0"/>
+  <rect x="910" y="176" width="300" height="530" rx="14" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="2.5"/>
+  <rect x="910" y="176" width="300" height="60" rx="14" fill="#1E3A5F"/>
+  <rect x="910" y="218" width="300" height="18" fill="#1E3A5F"/>
+  <text x="1060" y="214" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">3. GeoNeMo Index</text>
+
+  <!-- Subcard 3A -->
+  <rect x="932" y="260" width="256" height="122" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="950" y="290" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F2537">Artifact Store</text>
+  <text x="950" y="317" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">Source-of-truth vectors</text>
+  <text x="950" y="340" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">Stored as Parquet files</text>
+  <text x="950" y="363" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">+ space/time provenance</text>
+
+  <!-- Subcard 3B -->
+  <rect x="932" y="400" width="256" height="128" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="950" y="430" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F2537">Vector Search</text>
+  <text x="950" y="457" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">• Milvus (AiSAQ, 1024-d)</text>
+  <text x="950" y="481" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">• ExactIndex (no Docker)</text>
+  <text x="950" y="505" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">• Filtered by lat/lon/date</text>
+
+  <!-- Subcard 3C -->
+  <rect x="932" y="546" width="256" height="136" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+  <text x="950" y="576" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F2537">Knowledge Base</text>
+  <text x="950" y="603" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">Shared GeoNeMo GKB</text>
+  <text x="950" y="627" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">Versioned space hash</text>
+  <text x="950" y="651" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">prevents mixing models</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="1210" y1="440" x2="1260" y2="440" stroke="#1E3A5F" stroke-width="3.5" marker-end="url(#arrow-navy)"/>
+
+  <!-- ==================== STAGE 4: AGENTS & USERS ==================== -->
+  <rect x="1274" y="182" width="268" height="530" rx="14" fill="#FEF3C7"/>
+  <rect x="1268" y="176" width="268" height="530" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+  <rect x="1268" y="176" width="268" height="60" rx="14" fill="#D97706"/>
+  <rect x="1268" y="218" width="268" height="18" fill="#D97706"/>
+  <text x="1402" y="214" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">4. Agents &amp; Queries</text>
+
+  <!-- Subcard 4A -->
+  <rect x="1288" y="260" width="228" height="150" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="2"/>
+  <text x="1306" y="290" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#92400E">MCP &amp; Python API</text>
+  <text x="1306" y="318" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">Bring your own LLM</text>
+  <text x="1306" y="342" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">(Nemotron, Claude,</text>
+  <text x="1306" y="366" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#334155">Gemini, or local)</text>
+  <text x="1306" y="392" font-family="Helvetica Neue, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#B45309">Standard GeoNeMo tools</text>
+
+  <!-- Subcard 4B -->
+  <rect x="1288" y="430" width="228" height="252" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="2"/>
+  <text x="1306" y="460" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#92400E">What You Can Ask</text>
+  <text x="1306" y="492" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Similar landscapes</text>
+  <text x="1306" y="524" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Crop / forest / burn</text>
+  <text x="1306" y="546" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">  scar retrieval</text>
+  <text x="1306" y="578" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Seasonal change</text>
+  <text x="1306" y="600" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">  comparisons</text>
+  <text x="1306" y="632" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">• Downstream science</text>
+  <text x="1306" y="654" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#1E293B">  probing &amp; fusion</text>
+
+  <!-- Bottom Open-Source Credit Strip -->
+  <rect x="64" y="742" width="1472" height="86" rx="12" fill="#0F2537"/>
+  <text x="92" y="776" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#5EEAD4">Standalone Open Package (pip / uv installable)</text>
+  <text x="92" y="806" font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" fill="#E2E8F0">Built on NASA/IBM Prithvi-EO-2.0 (Apache-2.0)  ·  ClarkCGA/GELOS (MIT)  ·  NVIDIA GeoNeMo (Apache-2.0)  ·  Zero fork maintenance</text>
+
+  <!-- Minimal footer -->
+  <text x="64" y="866" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#64748B">geonemo-pack-prithvi v0.1.0</text>
+  <text x="1536" y="866" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#64748B">Apache-2.0 · Community GeoNeMo Extension</text>
+</svg>

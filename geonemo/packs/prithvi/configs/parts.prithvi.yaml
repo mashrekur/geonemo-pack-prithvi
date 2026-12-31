@@ -1,0 +1,6 @@
+# Drop-in GeoNeMo parts.yaml entry for geonemo-pack-prithvi
+# Append under `parts:` in your GeoNeMo deploy/*/parts.yaml.
+
+parts:
+  - name: prithvi
+    module: geonemo.packs.prithvi.part

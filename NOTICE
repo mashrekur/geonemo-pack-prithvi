@@ -1,0 +1,17 @@
+geonemo-pack-prithvi
+Copyright 2026 Mashrekur Rahman and contributors
+
+This project builds on and credits the following open-source projects:
+
+1. ClarkCGA/GELOS (MIT License, Copyright 2025 Denys Godwin)
+   https://github.com/ClarkCGA/gelos
+   Provides the `prithvi_eo_v2_300_tl_coords` TerraTorch backbone and pretraining
+   normalization enabling active Date + Lat/Lon conditioning in Prithvi-EO-2.0.
+
+2. NVIDIA GeoNeMo Toolkit (Apache License 2.0, Copyright NVIDIA Corporation)
+   https://github.com/NVIDIA/GeoNeMo
+   Defines the pack registration, embedding adapter, and shared retrieval contracts.
+
+3. NASA/IBM Prithvi-EO-2.0 (Apache License 2.0)
+   https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL
+   Open-weight Earth observation foundation model loaded dynamically at runtime.

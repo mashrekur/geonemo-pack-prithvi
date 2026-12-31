@@ -1,0 +1,33 @@
+{
+  "title": "geonemo-pack-prithvi: NVIDIA GeoNeMo Model Pack for Prithvi-EO-2.0 via GELOS",
+  "description": "An open-source, standalone NVIDIA GeoNeMo model pack wrapping NASA/IBM Prithvi-EO-2.0 (300M-TL) via ClarkCGA/GELOS with active date and latitude/longitude conditioning, configurable ViT layer selection (0..23), zero-authentication NASA HLS v2.0 streaming, local GeoTIFF support, and dual local/Triton adapters.",
+  "upload_type": "software",
+  "license": "apache-2.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Rahman, Mashrekur"
+    }
+  ],
+  "keywords": [
+    "GeoNeMo",
+    "Prithvi-EO-2.0",
+    "GELOS",
+    "geospatial foundation model",
+    "Earth observation",
+    "NASA HLS",
+    "remote sensing embeddings"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ClarkCGA/gelos",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/NVIDIA/GeoNeMo",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
