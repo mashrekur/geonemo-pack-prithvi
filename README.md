@@ -136,14 +136,13 @@ This package stands directly on top of three open-source projects — please cre
 If you use `geonemo-pack-prithvi` in research or software, please cite this repository via Zenodo (see [`CITATION.cff`](CITATION.cff)) as well as **ClarkCGA/GELOS**, **Prithvi-EO-2.0**, and **NVIDIA GeoNeMo**:
 
 - **Zenodo Concept DOI (all versions):** [10.5281/zenodo.25827187](https://doi.org/10.5281/zenodo.25827187)
-- **Zenodo `v0.1.0` DOI:** [10.5281/zenodo.25827188](https://doi.org/10.5281/zenodo.25827188)
 
 ```bibtex
 @software{rahman2026geonemo_pack_prithvi,
   author  = {Rahman, Mashrekur},
   title   = {geonemo-pack-prithvi: NVIDIA GeoNeMo Model Pack for Prithvi-EO-2.0 via GELOS},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.1.1},
   doi     = {10.5281/zenodo.25827187},
   url     = {https://doi.org/10.5281/zenodo.25827187}
 }

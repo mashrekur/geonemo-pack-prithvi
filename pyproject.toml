@@ -2,7 +2,7 @@
 
 [project]
 name = "geonemo-pack-prithvi"
-version = "0.1.0"
+version = "0.1.1"
 description = "NVIDIA GeoNeMo model pack wrapping NASA/IBM Prithvi-EO-2.0 (300M-TL) via ClarkCGA/GELOS with active date and location conditioning."
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
